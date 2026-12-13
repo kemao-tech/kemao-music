@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Good Music - Choose lanuage</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0c10; --panel:#11141b; --panel2:#161a23; --line:#242a36;
+    --txt:#e8ecf4; --dim:#8b95a8; --accent:#3d8bff; --accent2:#7c5cff;
+  }
+  body{
+    background:var(--bg);color:var(--txt);overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    height:100vh;display:flex;align-items:center;justify-content:center;
+  }
+
+  /* 背景光效 */
+  .bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .bg-glow i{position:absolute;border-radius:50%;filter:blur(120px);opacity:.35}
+  .bg-glow i:nth-child(1){width:50vw;height:50vw;left:-15vw;top:-20vh;background:#1e4dff}
+  .bg-glow i:nth-child(2){width:45vw;height:45vw;right:-12vw;bottom:-18vh;background:#7b2cff}
+  .bg-glow i:nth-child(3){width:35vw;height:35vw;left:40vw;top:40vh;background:#0f8a7a;opacity:.18}
+
+  /* 主卡片 */
+  .lang-card{
+    position:relative;z-index:1;
+    width:min(520px,90vw);
+    background:linear-gradient(180deg,var(--panel),#0f1219);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:48px 40px 44px;
+    box-shadow:0 30px 80px -30px #000, 0 0 0 1px rgba(61,139,255,.08);
+    text-align:center;
+    animation:fadeUp .5s ease both;
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* Logo 区域 */
+  .logo{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    margin-bottom:10px;
+  }
+  .logo .mark{
+    width:42px;height:42px;border-radius:12px;
+    background:conic-gradient(from 200deg,#3d8bff,#7c5cff,#22d3c5,#3d8bff);
+    box-shadow:0 0 28px rgba(61,139,255,.55);
+  }
+  .logo b{font-size:22px;letter-spacing:.5px}
+
+  .subtitle{
+    color:var(--dim);font-size:13px;letter-spacing:2px;
+    margin-bottom:36px;
+  }
+
+  .hint{
+    color:#6a7488;font-size:12.5px;margin-bottom:26px;line-height:1.8;
+  }
+
+  /* 语言选项 */
+  .lang-options{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  }
+  .lang-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    padding:26px 16px;
+    background:var(--panel2);
+    border:1px solid var(--line);
+    border-radius:16px;
+    cursor:pointer;
+    transition:.22s;
+    color:var(--txt);
+    user-select:none;
+  }
+  .lang-btn:hover{
+    background:linear-gradient(135deg,rgba(61,139,255,.22),rgba(124,92,255,.12));
+    border-color:rgba(61,139,255,.5);
+    transform:translateY(-3px);
+    box-shadow:0 16px 34px -18px #3d8bff;
+  }
+  .lang-btn:active{transform:translateY(-1px) scale(.98)}
+  .lang-btn .flag{font-size:26px;line-height:1}
+  .lang-btn .name{font-size:15px;font-weight:600}
+  .lang-btn .code{font-size:11px;color:var(--dim);letter-spacing:1px}
+
+  /* 底部小字 */
+  .footer{
+    margin-top:36px;font-size:11px;color:#4d566a;letter-spacing:1px;
+  }
+  .footer b{color:#7fb2ff}
+</style>
+</head>
+<body>
+
+<div class="bg-glow"><i></i><i></i><i></i></div>
+
+<div class="lang-card">
+  <div class="logo">
+    <div class="mark"></div>
+    <b>Good Music</b>
+  </div>
+  <div class="subtitle">好 音 乐 · PLAYER</div>
+
+  <div class="hint">
+    Please select your language<br>
+    请选择您的语言
+  </div>
+
+  <div class="lang-options">
+    <div class="lang-btn" data-lang="zh" onclick="chooseLang('zh')">
+      <span class="flag">🇨🇳</span>
+      <span class="name">中文</span>
+      <span class="code">CHINESE</span>
+    </div>
+    <div class="lang-btn" data-lang="en" onclick="chooseLang('en')">
+      <span class="flag">🇺🇸</span>
+      <span class="name">English</span>
+      <span class="code">ENGLISH</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    GOOD MUSIC · <b>好音乐</b>
+  </div>
+</div>
+
+<script>
+  // 语言 → 目标页面映射（请根据你的实际文件名调整）
+  const LANG_PAGES = {
+    zh: "index_zh.html",      // 中文版播放器
+    en: "index_en.html"    // 英文版播放器
+  };
+
+  function chooseLang(lang) {
+    const target = LANG_PAGES[lang];
+    if (!target) return;
+
+    // 高亮所选语言，防止重复点击
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.style.pointerEvents = 'none';
+      if (btn.dataset.lang === lang) {
+        btn.style.background = 'linear-gradient(135deg,rgba(61,139,255,.35),rgba(124,92,255,.2))';
+        btn.style.borderColor = 'rgba(61,139,255,.8)';
+      } else {
+        btn.style.opacity = '.35';
+      }
+    });
+
+    // 记住语言选择（可选）
+    try { localStorage.setItem('gm_lang', lang); } catch (e) {}
+
+    // 短暂延迟后跳转，让用户看到反馈
+    setTimeout(() => {
+      window.location.href = target;
+    }, 260);
+  }
+
+  // 键盘无障碍：支持 Tab 聚焦 + Enter 选择
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.setAttribute('tabindex', '0');
+    btn.setAttribute('role', 'button');
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        chooseLang(btn.dataset.lang);
+      }
+    });
+  });
+</script>
+</body>
+</html>
